@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
-import 'package:warungpos/pages/profile.dart';
+import 'package:warungpos/components/components.dart';
+import 'package:warungpos/pages/main.dart';
 import 'package:warungpos/pages/register.dart';
 
 class LoginPage extends StatefulWidget {
@@ -39,41 +40,23 @@ class _LoginPageState extends State<LoginPage> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   spacing: 4,
                   children: [
-                    Text(
-                      'Welcome',
-                      style: GoogleFonts.poppins(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    Text(
-                      'Hi, please login to continue',
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
+                    HeadingText(text: 'Welcome', color: AppColors.primary),
+                    RegularText(text: 'Hi, please login to continue'),
                     SizedBox(height: 24),
-                    Image.network(
-                      'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
 
-                      width: 200,
-                      height: 200,
-                    ),
-                    SizedBox(height: 24),
-                    TextFormField(
-                      controller: emailController,
-                      decoration: InputDecoration(
-                        hintText: 'Email',
-                        hintStyle: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                    SizedBox(
+                      height: 165,
+                      child: Image.asset(
+                        'assets/images/avatar.png',
+                        fit: BoxFit.contain,
                       ),
+                    ),
+
+                    SizedBox(height: 24),
+                    RegularFormInput(
+                      controller: emailController,
+                      hintText: 'Email',
+                      keyboardType: TextInputType.emailAddress,
                       validator: (value) {
                         if (value != null) {
                           if (value.isEmpty) {
@@ -86,37 +69,23 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     SizedBox(height: 8),
-                    TextFormField(
+
+                    PasswordFormInput(
                       controller: passwordController,
-                      decoration: InputDecoration(
-                        hintText: 'Password',
-                        hintStyle: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      obscureText: true,
+                      hintText: 'Password',
                       validator: (value) {
                         if (value != null) {
                           if (value.isEmpty) {
                             return 'Please insert your password';
-                          }
-                          if (value.length < 6) {
-                            return 'Password must be more at least 6 characters';
-                          }
-                          if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                          } else if (value.length < 6) {
+                            return 'Password must be at least 6 characters';
+                          } else if (!RegExp(r'[A-Z]').hasMatch(value)) {
                             return 'Must contain at least one uppercase letter';
-                          }
-                          if (!RegExp(r'[a-z]').hasMatch(value)) {
+                          } else if (!RegExp(r'[a-z]').hasMatch(value)) {
                             return 'Must contain at least one lowercase letter';
-                          }
-                          if (!RegExp(r'[0-9]').hasMatch(value)) {
+                          } else if (!RegExp(r'[0-9]').hasMatch(value)) {
                             return 'Must contain at least one number';
-                          }
-                          if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]')
+                          } else if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]')
                               .hasMatch(value)) {
                             return 'Must contain at least one special character';
                           }
@@ -124,6 +93,7 @@ class _LoginPageState extends State<LoginPage> {
                         return null;
                       },
                     ),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -146,7 +116,9 @@ class _LoginPageState extends State<LoginPage> {
                           if (_formKey.currentState?.validate() == true) {
                             Navigator.pushAndRemoveUntil(
                               context,
-                              MaterialPageRoute(builder: (_) => ProfilePage()),
+                              MaterialPageRoute(
+                                builder: (_) => MainPage(initialIndex: 3),
+                              ),
                               (_) => false,
                             );
                           } else {
@@ -154,36 +126,38 @@ class _LoginPageState extends State<LoginPage> {
                           }
                           // Handle login logic here
                         },
-                        child: Text(
-                          'Login',
-                          style: GoogleFonts.poppins(fontSize: 16),
+                        child: RegularText(
+                          text: 'Login',
+                          color: AppColors.white,
+                          size: 16,
                         ),
                       ),
                     ),
-                    SizedBox(height: 48),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "Don't have an account?",
-                          style: GoogleFonts.poppins(fontSize: 12),
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => RegisterPage()),
-                            );
-                          },
-                          child: Text(
-                            'Sign Up',
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
+                    SizedBox(height: 26),
+                    RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        text: "Don't have an account? ",
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        children: [
+                          TextSpan(
+                            text: 'Sign Up',
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => RegisterPage(),
+                                  ),
+                                );
+                              },
+                            style: TextStyle(
+                              color: AppColors.primary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),

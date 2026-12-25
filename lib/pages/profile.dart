@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
+import 'package:warungpos/components/components.dart';
 import 'package:warungpos/pages/login.dart';
 
 class ProfilePage extends StatelessWidget {
-  const new({super.key});
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,19 +25,9 @@ class ProfilePage extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 52,
-                  foregroundImage: NetworkImage(
-                    'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
-                  ),
+                  foregroundImage: AssetImage('assets/images/avatar.png'),
                 ),
-                Text(
-                  'Zairulhisyam',
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
+                SubtitleText(text: 'Zairulhisyam', textAlign: TextAlign.center),
               ],
             ),
             //SizedBox(height: 8),
@@ -44,70 +35,20 @@ class ProfilePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 8,
               children: [
-                TextButton(
-                  onPressed: () {
-                    // Handle sign up logic here
-                  },
-                  child: Text(
-                    'Update Profile',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () {
-                    // Handle sign up logic here
-                  },
-                  child: Text(
-                    'Printer',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () {
-                    // Handle sign up logic here
-                  },
-                  child: Text(
-                    'Language',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () {
-                    // Handle sign up logic here
-                  },
-                  child: Text(
-                    'Application Info',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () {
-                    // Handle sign up logic here
-                  },
-                  child: Text(
-                    'Customer Service',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
+                buildTile(label: 'Update Profile'),
+                Divider(height: 1),
+                buildTile(label: 'Printer'),
+                Divider(height: 1),
+                buildTile(label: 'Language'),
+                Divider(height: 1),
+                buildTile(label: 'Application Info'),
+                Divider(height: 1),
+                buildTile(label: 'Customer Service'),
+                Divider(height: 1),
               ],
             ),
 
-            SizedBox(height: 20),
+            SizedBox(height: 4),
             ElevatedButton(
               onPressed: () {
                 Navigator.pushAndRemoveUntil(
@@ -119,22 +60,32 @@ class ProfilePage extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.danger,
               ),
-              child: Text('Logout', style: GoogleFonts.poppins(fontSize: 16)),
+              child: RegularText(
+                text: 'Logout',
+                color: AppColors.white,
+                size: 16,
+              ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 3,
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.document_scanner),
-            label: 'Cashier',
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt), label: 'History'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
+    );
+  }
+
+  Widget buildTile({required String label}) {
+    return InkWell(
+      onTap: () {},
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          spacing: 10,
+          children: [
+            Expanded(
+              child: SubtitleText(text: label, weight: FontWeight.w500),
+            ),
+            Icon(LucideIcons.chevronRight, color: AppColors.secondary),
+          ],
+        ),
       ),
     );
   }

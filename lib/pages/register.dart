@@ -1,10 +1,13 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
+import 'package:warungpos/extensions/theme_extension.dart';
 import 'package:warungpos/pages/login.dart';
+import 'package:warungpos/components/components.dart';
+import 'package:warungpos/pages/terms_and_conditions.dart';
 
 class RegisterPage extends StatefulWidget {
-  const new({super.key});
+  const RegisterPage({super.key});
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
@@ -49,63 +52,39 @@ class _RegisterPageState extends State<RegisterPage> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   spacing: 4,
                   children: [
-                    Text(
-                      'Welcome',
-                      style: GoogleFonts.poppins(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    Text(
-                      'Hi, please register your new account',
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
+                    HeadingText(text: 'Welcome', color: AppColors.primary),
+                    RegularText(text: 'Hi, please register your new account'),
                     SizedBox(height: 24),
-                    Image.network(
-                      'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
+                    SizedBox(
+                      height: 165,
+                      child: Image.asset(
+                        'assets/images/profile.png',
+                        fit: BoxFit.contain,
+                      ),
+                    ),
 
-                      width: 200,
-                      height: 200,
-                    ),
                     SizedBox(height: 24),
-                    TextFormField(
+                    RegularFormInput(
                       controller: nameController,
-                      decoration: InputDecoration(
-                        hintText: 'Name',
-                        hintStyle: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
+                      hintText: 'Name',
+                      keyboardType: TextInputType.name,
                       validator: (value) {
                         if (value != null) {
                           if (value.isEmpty) {
-                            return 'Name cannot be empty';
+                            return 'Please insert your name ';
+                          } else if (value.length < 3) {
+                            return 'Name must be at least 3 characters';
                           }
                         }
                         return null;
                       },
                     ),
+
                     SizedBox(height: 8),
-                    TextFormField(
+                    RegularFormInput(
                       controller: emailController,
-                      decoration: InputDecoration(
-                        hintText: 'Email',
-                        hintStyle: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
+                      hintText: 'Email',
+                      keyboardType: TextInputType.emailAddress,
                       validator: (value) {
                         if (value != null) {
                           if (value.isEmpty) {
@@ -118,37 +97,23 @@ class _RegisterPageState extends State<RegisterPage> {
                       },
                     ),
                     SizedBox(height: 8),
-                    TextFormField(
+
+                    PasswordFormInput(
                       controller: passwordController,
-                      decoration: InputDecoration(
-                        hintText: 'Password',
-                        hintStyle: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      obscureText: true,
+                      hintText: 'Password',
                       validator: (value) {
                         if (value != null) {
                           if (value.isEmpty) {
                             return 'Please insert your password';
-                          }
-                          if (value.length < 6) {
-                            return 'Password must be more at least 6 characters';
-                          }
-                          if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                          } else if (value.length < 6) {
+                            return 'Password must be at least 6 characters';
+                          } else if (!RegExp(r'[A-Z]').hasMatch(value)) {
                             return 'Must contain at least one uppercase letter';
-                          }
-                          if (!RegExp(r'[a-z]').hasMatch(value)) {
+                          } else if (!RegExp(r'[a-z]').hasMatch(value)) {
                             return 'Must contain at least one lowercase letter';
-                          }
-                          if (!RegExp(r'[0-9]').hasMatch(value)) {
+                          } else if (!RegExp(r'[0-9]').hasMatch(value)) {
                             return 'Must contain at least one number';
-                          }
-                          if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]')
+                          } else if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]')
                               .hasMatch(value)) {
                             return 'Must contain at least one special character';
                           }
@@ -156,6 +121,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         return null;
                       },
                     ),
+
                     Row(
                       spacing: 8,
                       children: [
@@ -167,9 +133,29 @@ class _RegisterPageState extends State<RegisterPage> {
                             });
                           },
                         ),
-                        Expanded(
-                          child: Text(
-                            'I have read and agree to your terms and conditions',
+                        RichText(
+                          textAlign: TextAlign.center,
+                          text: TextSpan(
+                            text: "I have read and agree to your ",
+                            style: context.theme.textTheme.bodyMedium,
+                            children: [
+                              TextSpan(
+                                text: 'Terms & Conditions',
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => TermsPage(),
+                                      ),
+                                    );
+                                  },
+                                style: TextStyle(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -189,36 +175,38 @@ class _RegisterPageState extends State<RegisterPage> {
                             //print('Tidak berhasil');
                           }
                         },
-                        child: Text(
-                          'Register',
-                          style: GoogleFonts.poppins(fontSize: 16),
+                        child: RegularText(
+                          text: 'Register',
+                          color: AppColors.white,
+                          size: 16,
                         ),
                       ),
                     ),
-                    SizedBox(height: 48),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "Already have an account?",
-                          style: GoogleFonts.poppins(fontSize: 12),
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            Navigator.pop(
-                              context,
-                              //MaterialPageRoute(builder: (_) => LoginPage()),
-                            );
-                          },
-                          child: Text(
-                            'Sign In',
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
+                    SizedBox(height: 26),
+                    RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        text: 'Already have an account? ',
+                        style: context.theme.textTheme.bodyMedium,
+                        children: [
+                          TextSpan(
+                            text: 'Sign In',
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => LoginPage(),
+                                  ),
+                                );
+                              },
+                            style: TextStyle(
+                              color: AppColors.primary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
