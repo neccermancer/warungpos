@@ -1,6 +1,10 @@
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:warungpos/components/regular_form_input.dart';
+import 'package:warungpos/colors.dart';
+import 'package:warungpos/components/components.dart';
+import 'package:warungpos/pages/cart.dart';
+import 'package:warungpos/pages/manage.dart';
 
 class ProductPage extends StatefulWidget {
   const ProductPage({super.key});
@@ -15,19 +19,95 @@ class _ProductPageState extends State<ProductPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Row(spacing: 12, children: [Text('Product')])),
-      body: Column(
-        children: [
+      appBar: AppBar(
+        title: Text('Product'),
+        actions: [
           Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: RegularFormInput(
-              controller: searchController,
-              hintText: 'Search by product name or SKU',
-              icon: Icon(LucideIcons.search),
+            padding: const EdgeInsets.only(right: 16),
+            child: IconButton(
+              icon: Icon(LucideIcons.plus),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ManagePage()),
+                );
+                // Handle filter button press
+              },
             ),
           ),
         ],
       ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            child: RegularFormInput(
+              controller: searchController,
+              hintText: 'Search by product name or SKU',
+              icon: Icon(LucideIcons.search, color: AppColors.secondary),
+            ),
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.fromLTRB(24, 12, 24, 100),
+              itemCount: 7,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 3 / 4,
+              ),
+              itemBuilder: (context, index) {
+                return CardProduct();
+              },
+            ),
+          ),
+        ],
+      ),
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => CartPage()),
+              );
+            },
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 24),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                spacing: 16,
+                children: [
+                  Icon(LucideIcons.shoppingCart, color: AppColors.white),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        RegularText.semiBold('3 items', color: AppColors.white),
+                        RegularText.semiBold(
+                          NumberFormat.currency(
+                            locale: 'en_MY',
+                            symbol: 'RM ',
+                          ).format(10),
+                          color: AppColors.white,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(LucideIcons.arrowRight, color: AppColors.white),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }

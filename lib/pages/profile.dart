@@ -25,7 +25,10 @@ class ProfilePage extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 52,
-                  foregroundImage: AssetImage('assets/images/avatar.png'),
+                  backgroundColor: Colors.transparent,
+                  foregroundImage: AssetImage(
+                    'assets/images/male_avatar_01.png',
+                  ),
                 ),
                 SubtitleText(text: 'Zairulhisyam', textAlign: TextAlign.center),
               ],

@@ -42,17 +42,18 @@ class _LoginPageState extends State<LoginPage> {
                   children: [
                     HeadingText(text: 'Welcome', color: AppColors.primary),
                     RegularText(text: 'Hi, please login to continue'),
-                    SizedBox(height: 24),
+                    //SizedBox(height: 10),
 
                     SizedBox(
-                      height: 165,
+                      height: 250,
+                      width: double.infinity,
                       child: Image.asset(
-                        'assets/images/avatar.png',
+                        'assets/images/Sign_In_02.png',
                         fit: BoxFit.contain,
                       ),
                     ),
 
-                    SizedBox(height: 24),
+                    //SizedBox(height: 10),
                     RegularFormInput(
                       controller: emailController,
                       hintText: 'Email',
@@ -117,7 +118,7 @@ class _LoginPageState extends State<LoginPage> {
                             Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => MainPage(initialIndex: 3),
+                                builder: (_) => MainPage(initialIndex: 0),
                               ),
                               (_) => false,
                             );

@@ -54,16 +54,17 @@ class _RegisterPageState extends State<RegisterPage> {
                   children: [
                     HeadingText(text: 'Welcome', color: AppColors.primary),
                     RegularText(text: 'Hi, please register your new account'),
-                    SizedBox(height: 24),
+                    //SizedBox(height: 24),
                     SizedBox(
-                      height: 165,
+                      height: 200,
+                      width: double.infinity,
                       child: Image.asset(
-                        'assets/images/profile.png',
+                        'assets/images/User_Register_01.png',
                         fit: BoxFit.contain,
                       ),
                     ),
 
-                    SizedBox(height: 24),
+                    //SizedBox(height: 24),
                     RegularFormInput(
                       controller: nameController,
                       hintText: 'Name',
