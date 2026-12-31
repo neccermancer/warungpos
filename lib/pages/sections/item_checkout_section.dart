@@ -23,8 +23,8 @@ class _ItemCheckoutSection extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
-                child: Image.network(
-                  'https://ui-avatars.com/api/?name=Honey+Original&background=random',
+                child: Image.asset(
+                  'assets/images/nasi-lemak.png',
                   fit: BoxFit.cover,
                 ),
               ),
@@ -34,8 +34,8 @@ class _ItemCheckoutSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 2,
                 children: [
-                  RegularText.semiBold('Honey Original'),
-                  RegularText(text: '54.00 / pcs'),
+                  RegularText.semiBold('Nasi Lemak'),
+                  RegularText(text: '10.00 / plate'),
                 ],
               ),
             ),

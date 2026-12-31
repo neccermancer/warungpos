@@ -51,7 +51,7 @@ class CartPage extends StatelessWidget {
               spacing: 8,
               children: [
                 _buildTile(title: 'Total Items', value: '1'),
-                _buildTile(title: 'Subtotal', value: 'RM 54.00'),
+                _buildTile(title: 'Subtotal', value: 'RM 20.00'),
                 _buildTile(title: 'Tax', value: 'RM 0.00'),
                 _buildTile(title: 'Discount', value: 'RM 0.00'),
               ],
@@ -62,7 +62,7 @@ class CartPage extends StatelessWidget {
               spacing: 12,
               children: [
                 RegularText.semiBold('Total'),
-                RegularText.semiBold('RM 54.00'),
+                RegularText.semiBold('RM 20.00'),
               ],
             ),
           ],

@@ -41,12 +41,12 @@ class _HomeOrderSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 2,
             children: [
-              RegularText.semiBold('#ORD-024'),
+              RegularText.semiBold('#ORD-010'),
               RegularText(text: 'Cash · 09.50 · Completed'),
             ],
           ),
         ),
-        SubtitleText(text: 'RM85.00'),
+        SubtitleText(text: 'RM20.00'),
       ],
     );
   }
