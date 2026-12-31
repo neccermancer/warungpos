@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
 import 'package:warungpos/components/components.dart';
 import 'package:warungpos/extensions/string_extension.dart';
-import 'package:warungpos/extensions/string_extension.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key});

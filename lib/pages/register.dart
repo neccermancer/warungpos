@@ -60,7 +60,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       width: double.infinity,
                       child: Image.asset(
                         'assets/images/User_Register_01.png',
-                        fit: BoxFit.contain,
+                        //fit: BoxFit.cover,
                       ),
                     ),
 
