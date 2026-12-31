@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/components/regular_form_input.dart';
 
-class ManagePage extends StatefulWidget {
-  const new({super.key, this.product});
+class AddEditProductPage extends StatefulWidget {
+  const AddEditProductPage({super.key, this.product});
 
   final String? product;
 
   @override
-  State<ManagePage> createState() => _ManagePageState();
+  State<AddEditProductPage> createState() => _AddEditProductPageState();
 }
 
-class _ManagePageState extends State<ManagePage> {
+class _AddEditProductPageState extends State<AddEditProductPage> {
   final nameController = TextEditingController();
   final descController = TextEditingController();
   final priceController = TextEditingController();

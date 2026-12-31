@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
-import 'package:warungpos/components/regular_text.dart';
-import 'package:warungpos/components/subtitle_text.dart';
-import 'package:warungpos/pages/manage.dart';
+import 'package:warungpos/components/components.dart';
+import 'package:warungpos/pages/add_edit_product.dart';
 
 class CardProduct extends StatelessWidget {
   const CardProduct({super.key, this.isProductPage = false});
@@ -77,7 +76,7 @@ class CardProduct extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (_) =>
-                                    ManagePage(product: 'Nasi Lemak'),
+                                    AddEditProductPage(product: 'Nasi Lemak'),
                               ),
                             );
                           },

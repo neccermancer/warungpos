@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
 import 'package:warungpos/components/components.dart';
 import 'package:warungpos/pages/cart.dart';
-import 'package:warungpos/pages/manage.dart';
+import 'package:warungpos/pages/manage_product.dart';
 
 class ProductPage extends StatefulWidget {
   const ProductPage({super.key});
@@ -25,11 +25,11 @@ class _ProductPageState extends State<ProductPage> {
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: IconButton(
-              icon: Icon(LucideIcons.plus),
+              icon: Icon(LucideIcons.package),
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => ManagePage()),
+                  MaterialPageRoute(builder: (_) => ManageProductPage()),
                 );
                 // Handle filter button press
               },
