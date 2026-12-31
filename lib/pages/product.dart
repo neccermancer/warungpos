@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
 import 'package:warungpos/components/components.dart';
+import 'package:warungpos/models/product_model.dart';
 import 'package:warungpos/pages/cart.dart';
 import 'package:warungpos/pages/manage_product.dart';
 
@@ -15,6 +16,33 @@ class ProductPage extends StatefulWidget {
 
 class _ProductPageState extends State<ProductPage> {
   final searchController = TextEditingController();
+
+  final List<ProductModel> products = [
+    ProductModel(
+      id: 'PRD-001',
+      image: 'assets/images/nasi-lemak.png',
+      name: 'Nasi Lemak',
+      price: 10.00,
+      unit: 'plate',
+      description: 'A delicious Malaysian dish consisting of steamed rice served with a spicy sambal and other accompaniments.',
+    ),
+    ProductModel(
+      id: 'PRD-002',
+      image: 'assets/images/roti-canai.png',
+      name: 'Roti Canai',
+      price: 1.50,
+      unit: 'piece',
+      description: 'A type of flatbread that is crispy on the outside and soft on the inside, often served with curry or dhal.',
+    ),
+    ProductModel(
+      id: 'PRD-003',
+      image: 'assets/images/satay.png',
+      name: 'Satay',
+      price: 2.00,
+      unit: 'skewer',
+      description: 'Grilled meat skewers typically served with a peanut sauce.',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +78,7 @@ class _ProductPageState extends State<ProductPage> {
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 100),
-              itemCount: 7,
+              itemCount: products.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
@@ -58,7 +86,7 @@ class _ProductPageState extends State<ProductPage> {
                 childAspectRatio: 3 / 4,
               ),
               itemBuilder: (context, index) {
-                return CardProduct();
+                return CardProduct(data: products[index]);
               },
             ),
           ),

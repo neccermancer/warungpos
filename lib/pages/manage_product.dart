@@ -24,7 +24,7 @@ class _ManageProductPageState extends State<ManageProductPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Manage Products'),
+        title: Text('Manage Product'),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -51,10 +51,11 @@ class _ManageProductPageState extends State<ManageProductPage> {
               icon: Icon(LucideIcons.search, color: AppColors.secondary),
             ),
           ),
+          /*
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 100),
-              itemCount: 7,
+              itemCount: products.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
@@ -62,10 +63,11 @@ class _ManageProductPageState extends State<ManageProductPage> {
                 childAspectRatio: 3 / 4,
               ),
               itemBuilder: (context, index) {
-                return CardProduct(isProductPage: true);
+                return CardProduct(isProductPage: true, data: products[index]);
               },
             ),
           ),
+          */
         ],
       ),
     );

@@ -1,12 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:warungpos/colors.dart';
 import 'package:warungpos/components/components.dart';
+import 'package:warungpos/extensions/currency_extension.dart';
+import 'package:warungpos/models/product_model.dart';
 import 'package:warungpos/pages/add_edit_product.dart';
 
 class CardProduct extends StatelessWidget {
-  const CardProduct({super.key, this.isProductPage = false});
+  const CardProduct({
+    super.key,
+    this.isProductPage = false,
+    required this.data,
+  });
 
   final bool isProductPage;
+  final ProductModel data;
 
   @override
   Widget build(BuildContext context) {
@@ -31,23 +38,20 @@ class CardProduct extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  'assets/images/nasi-lemak.png',
-                  fit: BoxFit.cover,
-                ),
+                child: Image.asset(data.image, fit: BoxFit.cover),
               ),
             ),
           ),
 
           //SizedBox(height: 2),
           RegularText(
-            text: 'Nasi Lemak',
+            text: data.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.start,
           ),
           //SizedBox(height: 2),
-          SubtitleText(text: 'RM 10.00 / 1 plate'),
+          SubtitleText(text: '${data.price.toCurrency} / ${data.unit}'),
           //SizedBox(height: 2),
           isProductPage
               ? SizedBox(
@@ -76,7 +80,7 @@ class CardProduct extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (_) =>
-                                    AddEditProductPage(product: 'Nasi Lemak'),
+                                    AddEditProductPage(product: data.name),
                               ),
                             );
                           },
