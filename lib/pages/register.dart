@@ -58,10 +58,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     SizedBox(
                       height: 200,
                       width: double.infinity,
-                      child: Image.asset(
-                        'assets/images/User_Register_01.png',
-                        //fit: BoxFit.cover,
-                      ),
+                      child: Image.asset('assets/images/User_Register_01.png'),
                     ),
 
                     //SizedBox(height: 24),
