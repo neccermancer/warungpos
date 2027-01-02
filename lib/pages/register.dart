@@ -19,6 +19,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool isAccept = false;
+  bool errorTerm = false;
 
   @override
   void dispose() {
@@ -159,18 +160,29 @@ class _RegisterPageState extends State<RegisterPage> {
                       ],
                     ),
                     SizedBox(height: 24),
+                    RegularText(
+                      text: errorTerm && !isAccept
+                          ? 'Please accept the terms and conditions'
+                          : '',
+                      color: AppColors.danger,
+                      size: 12,
+                    ),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () {
-                          if (_formKey.currentState?.validate() == true) {
-                            Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(builder: (_) => LoginPage()),
-                              (_) => false,
-                            );
+                          if (!isAccept) {
+                            setState(() {
+                              errorTerm = true;
+                            });
                           } else {
-                            //print('Tidak berhasil');
+                            if (_formKey.currentState?.validate() == true) {
+                              Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(builder: (_) => LoginPage()),
+                                (_) => false,
+                              );
+                            }
                           }
                         },
                         child: RegularText(
